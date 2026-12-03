@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail &amp; Persyaratan Beasiswa — Scholaris</title>
+    <meta name="description" content="Detail informasi dan daftar persyaratan berkas program beasiswa Politeknik Negeri Malang." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside id="app-sidebar" class="sidebar" aria-label="Navigasi Portal"></aside>
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <div class="app-main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="mobile-menu-btn"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+            </button>
+
+            <a href="program.html" class="topbar-back-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+              </svg>
+              <span>Kembali ke Daftar Program</span>
+            </a>
+          </div>
+
+          <div class="topbar-user">
+            <div id="topbar-user-name" class="topbar-user-name">-</div>
+            <div id="topbar-user-nim" class="topbar-user-nim tabular-nums">NIM -</div>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div id="detail-page-alert" class="hidden" style="margin-bottom: 20px;"></div>
+
+          <div id="detail-loading" class="loading-box">
+            Memuat detail program dan persyaratan berkas...
+          </div>
+
+          <div id="detail-content" class="hidden">
+            <!-- Banner Program -->
+            <section class="detail-banner" aria-labelledby="detail-program-title">
+              <div class="detail-banner-top">
+                <div id="detail-banner-meta" class="detail-banner-meta">-</div>
+                <div id="detail-banner-badge"></div>
+              </div>
+              <h1 id="detail-program-title" class="detail-banner-title">-</h1>
+              <div id="detail-chips" class="detail-chips"></div>
+            </section>
+
+            <!-- Konten 2 Kolom -->
+            <div class="detail-layout">
+              <div>
+                <section class="surface-card" aria-labelledby="ringkasan-heading">
+                  <h2 id="ringkasan-heading" class="card-heading">Ringkasan Program</h2>
+                  <p id="detail-ringkasan" class="summary-prose">-</p>
+                </section>
+
+                <section aria-labelledby="persyaratan-heading">
+                  <h2 id="persyaratan-heading" class="section-label-heading">Persyaratan Berkas</h2>
+                  <div class="table-card">
+                    <table class="req-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Nama Berkas</th>
+                          <th scope="col">Sifat</th>
+                          <th scope="col">Format Izin</th>
+                          <th scope="col">Maks Ukuran</th>
+                        </tr>
+                      </thead>
+                      <tbody id="persyaratan-tbody"></tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Kartu Kanan Sticky -->
+              <aside class="sticky-action-card" aria-label="Batas Waktu dan Aksi Pengajuan">
+                <div class="countdown-heading">Batas Waktu Pengajuan</div>
+
+                <div class="countdown-grid" aria-live="off">
+                  <div class="countdown-box">
+                    <div id="cd-days" class="countdown-value tabular-nums">00</div>
+                    <div class="countdown-unit">Hari</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div id="cd-hours" class="countdown-value tabular-nums">00</div>
+                    <div class="countdown-unit">Jam</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div id="cd-minutes" class="countdown-value tabular-nums">00</div>
+                    <div class="countdown-unit">Menit</div>
+                  </div>
+                </div>
+
+                <div class="detail-meta-list">
+                  <div class="detail-meta-row">
+                    <span>Penutupan</span>
+                    <strong id="detail-penutupan" class="tabular-nums">-</strong>
+                  </div>
+                  <div class="detail-meta-row">
+                    <span>Berkas Wajib</span>
+                    <strong id="detail-wajib-count" class="tabular-nums">-</strong>
+                  </div>
+                </div>
+
+                <div id="detail-rule-alert" class="sticky-rule-alert hidden"></div>
+
+                <div id="detail-cta-slot"></div>
+              </aside>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="js/detail.js"></script>
+  </body>
+</html>

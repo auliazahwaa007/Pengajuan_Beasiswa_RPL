@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scholaris — Portal Beasiswa Resmi Politeknik Negeri Malang</title>
+    <meta name="description" content="Portal pengajuan beasiswa digital resmi untuk mahasiswa Politeknik Negeri Malang." />
+    <meta property="og:title" content="Scholaris — Portal Beasiswa Politeknik Negeri Malang" />
+    <meta property="og:description" content="Satu pintu digital untuk mahasiswa Politeknik Negeri Malang mengajukan beasiswa tanpa ribet." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="landing-body">
+    <!-- Glass Navbar -->
+    <header class="landing-nav-wrap">
+      <div class="landing-container landing-nav">
+        <a href="#beranda" class="brand-mark">
+          <span class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+              <path d="M22 10v6" />
+              <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+            </svg>
+          </span>
+          <span>Scholaris</span>
+        </a>
+
+        <nav class="landing-nav-links" aria-label="Navigasi Landing">
+          <a href="#beranda" class="active" data-nav-link>Beranda</a>
+          <a href="program.html">Program</a>
+          <a href="#alur-pengajuan" data-nav-link>Alur Pengajuan</a>
+          <a href="#ketepatan" data-nav-link>Bantuan</a>
+        </nav>
+
+        <div class="landing-nav-actions">
+          <a href="program.html" class="nav-login-link">Masuk</a>
+          <button type="button" class="nav-register-btn" disabled title="Segera hadir" aria-disabled="true">
+            Daftar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="beranda" class="hero-section">
+        <div class="landing-container hero-grid">
+          <div>
+            <div class="hero-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+              </svg>
+              <span>Portal Beasiswa Resmi &bull; Politeknik Negeri Malang</span>
+            </div>
+
+            <h1 class="hero-title">Ajukan beasiswa, tanpa ribet.</h1>
+            <p class="hero-subtitle">
+              Satu pintu digital untuk mahasiswa Politeknik Negeri Malang. Cek kelayakan otomatis,
+              unggah berkas tanpa kertas, dan pantau status verifikasi secara transparan.
+            </p>
+
+            <div class="hero-actions">
+              <a href="program.html" class="btn btn-hero-primary">
+                <span>Mulai Ajukan</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="program.html" class="btn btn-hero-secondary">Lihat Program</a>
+            </div>
+          </div>
+
+          <!-- Floating Card: Ringkasan Pengajuan -->
+          <div class="hero-preview-card" aria-label="Pratinjau Ringkasan Pengajuan">
+            <div class="preview-card-head">
+              <div class="preview-head-left">
+                <div class="preview-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                    <path d="M10 9H8" />
+                    <path d="M16 13H8" />
+                    <path d="M16 17H8" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="preview-card-title">Ringkasan Pengajuan</div>
+                  <div class="preview-card-id tabular-nums">SCH-2026-08419</div>
+                </div>
+              </div>
+              <span class="badge badge-diajukan">Diajukan</span>
+            </div>
+
+            <div class="preview-program-box">
+              <div class="preview-program-row">
+                <span class="preview-program-name">Beasiswa Unggulan Polinema</span>
+                <span class="preview-program-ipk tabular-nums">IPK 3,84</span>
+              </div>
+              <div class="preview-program-sub">Aulia Zahwa &bull; Sistem Informasi Bisnis</div>
+            </div>
+
+            <div class="preview-progress-row">
+              <span>Kelengkapan Berkas Wajib</span>
+              <strong class="tabular-nums">4 / 4 Terunggah</strong>
+            </div>
+            <div class="preview-progress-track">
+              <div class="preview-progress-fill"></div>
+            </div>
+
+            <div class="preview-files-grid">
+              <div class="preview-file-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>Transkrip Nilai.pdf</span>
+              </div>
+              <div class="preview-file-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>Rekomendasi_JTI.pdf</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Strip (Nilai statistik berikut merupakan angka dummy dekoratif sebagai ilustrasi tampilan) -->
+      <section class="stats-section" aria-label="Ringkasan Statistik Ilustratif">
+        <div class="landing-container stats-grid">
+          <div>
+            <!-- Nilai dummy dekoratif -->
+            <div class="stat-value tabular-nums">12</div>
+            <div class="stat-label">Program Aktif</div>
+            <p class="stat-desc">Beasiswa internal kampus dan mitra industri periode 2026/2027.</p>
+          </div>
+          <div>
+            <!-- Nilai dummy dekoratif -->
+            <div class="stat-value tabular-nums">1.482</div>
+            <div class="stat-label">Pengajuan Terkirim</div>
+            <p class="stat-desc">Diproses secara digital oleh tim kemahasiswaan tanpa antrean fisik.</p>
+          </div>
+          <div>
+            <!-- Nilai dummy dekoratif -->
+            <div class="stat-value tabular-nums">98,4%</div>
+            <div class="stat-label">Terverifikasi</div>
+            <p class="stat-desc">Berkas tervalidasi otomatis sebelum dikirim untuk mengurangi revisi.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alur Pengajuan (4 Langkah) -->
+      <section id="alur-pengajuan" class="flow-section">
+        <div class="landing-container">
+          <div class="flow-panel">
+            <h2 class="section-heading">Alur Pengajuan</h2>
+            <p class="section-subheading">
+              Empat langkah ringkas dari memilih program hingga menerima bukti pengajuan resmi.
+            </p>
+
+            <div class="flow-grid">
+              <article class="flow-card">
+                <div class="feature-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="3" rx="2" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <h3>Pilih Program</h3>
+                <p>Bandingkan kuota, syarat IPK, dan tenggat waktu beasiswa yang sedang dibuka.</p>
+              </article>
+
+              <article class="flow-card">
+                <div class="feature-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="14" x="3" y="5" rx="2" />
+                    <path d="M7 15h4M7 11h2" />
+                    <circle cx="15" cy="11" r="2" />
+                    <path d="M12.5 16c.6-1.3 1.8-2 3-2s2.4.7 3 2" />
+                  </svg>
+                </div>
+                <h3>Isi Formulir</h3>
+                <p>Data mahasiswa terisi otomatis mulai dari NIM, program studi, semester, hingga IPK.</p>
+              </article>
+
+              <article class="flow-card">
+                <div class="feature-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 13v8" />
+                    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+                    <path d="m8 17 4-4 4 4" />
+                  </svg>
+                </div>
+                <h3>Unggah Berkas</h3>
+                <p>Seret dan lepas berkas PDF atau gambar sesuai batas ukuran tiap persyaratan.</p>
+              </article>
+
+              <article class="flow-card">
+                <div class="feature-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+                    <path d="M8 7h8" />
+                    <path d="M8 11h8" />
+                    <path d="M8 15h5" />
+                  </svg>
+                </div>
+                <h3>Terima Bukti</h3>
+                <p>Dapatkan ID pengajuan instan untuk melacak progres verifikasi secara real-time.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento Features: Dirancang untuk ketepatan -->
+      <section id="ketepatan" class="bento-section">
+        <div class="landing-container">
+          <h2 class="section-heading">Dirancang untuk ketepatan</h2>
+          <p class="section-subheading">
+            Setiap pengajuan diperiksa sebelum masuk ke meja verifikator sehingga peluang lolos lebih terukur.
+          </p>
+
+          <div class="bento-grid">
+            <article class="bento-card bento-card-soft bento-span-7">
+              <div class="feature-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Validasi Otomatis</h3>
+              <p>
+                Sistem langsung menandai berkas wajib yang belum lengkap, format file yang tidak sesuai,
+                atau ukuran file yang melebihi batas sebelum tombol kirim aktif.
+              </p>
+              <div class="bento-validation-demo">
+                <span>Surat Rekomendasi Ketua Jurusan TI</span>
+                <span class="badge badge-terverifikasi">Format PDF Valid</span>
+              </div>
+            </article>
+
+            <article class="bento-card bento-card-dark bento-span-5">
+              <div class="feature-icon-box feature-icon-box-dark">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <h3>Unggah Berkas Aman</h3>
+              <p>
+                Seluruh dokumen terenkripsi dan hanya dapat diakses oleh tim verifikasi beasiswa resmi
+                Politeknik Negeri Malang.
+              </p>
+              <div class="bento-meta-mono">TLS 1.3 &nbsp;&bull;&nbsp; PDF / JPG / PNG</div>
+            </article>
+
+            <article class="bento-card bento-card-soft bento-span-4">
+              <div class="feature-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+                </svg>
+              </div>
+              <h3>Bukti Pengajuan Instan</h3>
+              <p>
+                Tanda terima digital dengan nomor registrasi unik langsung diterbitkan begitu pengajuan terkirim.
+              </p>
+              <div class="bento-meta-mono tabular-nums">ID: SCH-2026-08419</div>
+            </article>
+
+            <article class="bento-card bento-card-soft bento-span-8">
+              <div class="feature-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+                  <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+              </div>
+              <h3>Pantau Status</h3>
+              <p>
+                Ketahui posisi pengajuan Anda setiap saat melalui empat indikator status yang jelas
+                tanpa perlu menanyakan manual ke bagian kemahasiswaan.
+              </p>
+              <div class="bento-status-row">
+                <span class="badge badge-diajukan">Diajukan</span>
+                <span class="badge badge-perbaikan">Perlu Perbaikan</span>
+                <span class="badge badge-terverifikasi">Terverifikasi</span>
+                <span class="badge badge-ditolak">Ditolak</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="cta-section">
+        <div class="landing-container">
+          <div class="cta-banner">
+            <div>
+              <h2>Siap mengajukan beasiswa semester ini?</h2>
+              <p>
+                Masuk menggunakan akun mahasiswa Polinema Anda dan pilih program yang sesuai dalam hitungan menit.
+              </p>
+            </div>
+            <a href="program.html" class="btn btn-white">
+              <span>Mulai Ajukan</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+      <div class="landing-container landing-footer-inner">
+        <a href="#beranda" class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+            <path d="M22 10v6" />
+            <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+          </svg>
+          <span>Scholaris</span>
+        </a>
+        <span>Jurusan Teknologi Informasi &ndash; Politeknik Negeri Malang</span>
+      </div>
+    </footer>
+
+    <script type="module" src="js/landing.js"></script>
+  </body>
+</html>

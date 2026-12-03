@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bukti Pengajuan Digital — Scholaris</title>
+    <meta name="description" content="Bukti pengajuan beasiswa digital resmi dari Scholaris Politeknik Negeri Malang." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside id="app-sidebar" class="sidebar" aria-label="Navigasi Portal"></aside>
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <div class="app-main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="mobile-menu-btn"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+            </button>
+
+            <h1 class="topbar-title">Bukti Pengajuan Digital</h1>
+          </div>
+
+          <div class="topbar-user">
+            <div id="topbar-user-name" class="topbar-user-name">-</div>
+            <div id="topbar-user-nim" class="topbar-user-nim tabular-nums">NIM -</div>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div id="receipt-alert" class="hidden" style="max-width: 560px; margin: 0 auto 20px;"></div>
+
+          <div class="receipt-center">
+            <section id="receipt-card" class="receipt-card" aria-labelledby="receipt-heading">
+              <div class="receipt-check-circle" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </div>
+
+              <h2 id="receipt-heading" class="receipt-title">Pengajuan Berhasil Dikirim!</h2>
+              <p class="receipt-subtitle">
+                Berkas Anda telah tercatat di sistem Scholaris dan sedang menunggu pemeriksaan tim verifikasi kemahasiswaan.
+              </p>
+
+              <div class="receipt-summary-box">
+                <div class="receipt-row">
+                  <span class="receipt-row-label">ID Pengajuan</span>
+                  <span id="receipt-id" class="receipt-row-value tabular-nums">-</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-row-label">Tanggal Pengajuan</span>
+                  <span id="receipt-date" class="receipt-row-value tabular-nums">-</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-row-label">Program Beasiswa</span>
+                  <span id="receipt-program" class="receipt-row-value">-</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-row-label">Status Saat Ini</span>
+                  <span id="receipt-status">-</span>
+                </div>
+              </div>
+
+              <div class="receipt-email-note">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Bukti pengajuan juga dikirim ke emailmu</span>
+              </div>
+
+              <div class="receipt-actions">
+                <button
+                  type="button"
+                  class="btn btn-status-disabled"
+                  disabled
+                  title="Segera hadir"
+                  aria-disabled="true"
+                >
+                  Lihat Status
+                </button>
+                <a href="program.html" class="btn btn-soft">Kembali ke Beranda</a>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="js/bukti.js"></script>
+  </body>
+</html>

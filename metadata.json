@@ -1,0 +1,6 @@
+{
+  "name": "Scholaris",
+  "description": "Portal pengajuan beasiswa digital resmi untuk mahasiswa Politeknik Negeri Malang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

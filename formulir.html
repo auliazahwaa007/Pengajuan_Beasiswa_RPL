@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulir Pengajuan Beasiswa — Scholaris</title>
+    <meta name="description" content="Formulir pengajuan beasiswa dan unggah berkas persyaratan Scholaris." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside id="app-sidebar" class="sidebar" aria-label="Navigasi Portal"></aside>
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <div class="app-main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="mobile-menu-btn"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+            </button>
+
+            <a id="back-to-detail-link" href="detail.html" class="topbar-back-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+              </svg>
+              <span>Detail Program</span>
+            </a>
+          </div>
+
+          <div class="topbar-user">
+            <div id="topbar-user-name" class="topbar-user-name">-</div>
+            <div id="topbar-user-nim" class="topbar-user-nim tabular-nums">NIM -</div>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="form-page-container">
+            <div class="form-page-header">
+              <h1 class="page-title">Formulir Pengajuan</h1>
+              <p id="form-program-subtitle" class="page-subtitle">Program: Memuat...</p>
+            </div>
+
+            <!-- Alert Kesalahan Server / Aturan Bisnis -->
+            <div id="form-server-alert" class="form-server-alert hidden"></div>
+
+            <div id="form-loading" class="loading-box">
+              Menyiapkan formulir pengajuan dan data mahasiswa...
+            </div>
+
+            <form id="pengajuan-form" class="hidden" novalidate>
+              <!-- Stepper -->
+              <div class="stepper-card" aria-label="Tahapan Pengajuan">
+                <div id="step-1" class="step-item is-done">
+                  <div class="step-circle" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="step-label-top">Langkah 1</div>
+                    <div class="step-label-title">Data Diri</div>
+                  </div>
+                </div>
+
+                <div class="step-line" aria-hidden="true"></div>
+
+                <div id="step-2" class="step-item is-active">
+                  <div id="step-2-circle" class="step-circle">2</div>
+                  <div>
+                    <div id="step-2-top" class="step-label-top">Langkah 2 &bull; Aktif</div>
+                    <div class="step-label-title">Unggah Berkas</div>
+                  </div>
+                </div>
+
+                <div class="step-line" aria-hidden="true"></div>
+
+                <div id="step-3" class="step-item">
+                  <div id="step-3-circle" class="step-circle">3</div>
+                  <div>
+                    <div id="step-3-top" class="step-label-top">Langkah 3</div>
+                    <div class="step-label-title">Konfirmasi</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bagian 1: Data Diri Mahasiswa (Read-only) -->
+              <section class="form-section-card" aria-labelledby="section-data-diri">
+                <h2 id="section-data-diri" class="form-section-title">1. Data Diri Mahasiswa</h2>
+
+                <div class="readonly-grid">
+                  <div class="field-group">
+                    <label for="field-nim" class="field-label">NIM</label>
+                    <input id="field-nim" type="text" class="readonly-input tabular-nums" readonly />
+                  </div>
+                  <div class="field-group">
+                    <label for="field-nama" class="field-label">Nama Lengkap</label>
+                    <input id="field-nama" type="text" class="readonly-input" readonly />
+                  </div>
+                  <div class="field-group">
+                    <label for="field-email" class="field-label">Email Kampus</label>
+                    <input id="field-email" type="email" class="readonly-input" readonly />
+                  </div>
+                  <div class="field-group">
+                    <label for="field-prodi" class="field-label">Program Studi</label>
+                    <input id="field-prodi" type="text" class="readonly-input" readonly />
+                  </div>
+                  <div class="field-group">
+                    <label for="field-semester" class="field-label">Semester</label>
+                    <input id="field-semester" type="text" class="readonly-input tabular-nums" readonly />
+                  </div>
+                  <div class="field-group">
+                    <label for="field-ipk" class="field-label">IPK Terakhir</label>
+                    <input id="field-ipk" type="text" class="readonly-input tabular-nums" readonly />
+                  </div>
+                </div>
+              </section>
+
+              <!-- Bagian 2: Unggah Berkas Persyaratan (Dinamis dari API) -->
+              <section class="form-section-card" aria-labelledby="section-unggah-berkas">
+                <h2 id="section-unggah-berkas" class="form-section-title">2. Unggah Berkas Persyaratan</h2>
+                <div id="upload-list" class="upload-list"></div>
+              </section>
+
+              <!-- Bagian 3: Konfirmasi & Kirim -->
+              <section class="form-section-card" aria-labelledby="section-konfirmasi">
+                <h2 id="section-konfirmasi" class="form-section-title">3. Konfirmasi &amp; Kirim</h2>
+
+                <div class="confirm-box">
+                  <div>
+                    <div id="confirm-summary-title" class="confirm-title">-</div>
+                    <div id="confirm-summary-sub" class="confirm-sub tabular-nums">
+                      0 dari 0 berkas wajib telah terunggah &bull; Lengkapi berkas yang kurang sebelum mengirim.
+                    </div>
+                  </div>
+
+                  <button type="submit" id="submit-pengajuan-btn" class="btn btn-primary">
+                    <span>Kirim Pengajuan</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+                      <path d="m21.854 2.147-10.94 10.939" />
+                    </svg>
+                  </button>
+                </div>
+              </section>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="js/formulir.js"></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Program Beasiswa — Scholaris</title>
+    <meta name="description" content="Daftar program beasiswa yang tersedia untuk mahasiswa Politeknik Negeri Malang." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside id="app-sidebar" class="sidebar" aria-label="Navigasi Portal"></aside>
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <div class="app-main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="mobile-menu-btn"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+            </button>
+
+            <div class="topbar-search">
+              <span class="topbar-search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </span>
+              <label for="program-search-input" class="sr-only">Cari nama beasiswa atau penyedia</label>
+              <input
+                type="search"
+                id="program-search-input"
+                class="topbar-search-input"
+                placeholder="Cari nama beasiswa atau penyedia..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="topbar-user">
+            <div id="topbar-user-name" class="topbar-user-name">-</div>
+            <div id="topbar-user-nim" class="topbar-user-nim tabular-nums">NIM -</div>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="page-header-row">
+            <div>
+              <h1 class="page-title">Daftar Program Beasiswa</h1>
+              <p class="page-subtitle">
+                Pilih program beasiswa yang tersedia untuk mahasiswa Politeknik Negeri Malang.
+              </p>
+            </div>
+
+            <div class="filter-pills" role="group" aria-label="Filter status program">
+              <button type="button" class="filter-pill active" data-filter="Semua">
+                Semua (<span id="count-semua" class="tabular-nums">0</span>)
+              </button>
+              <button type="button" class="filter-pill" data-filter="Dibuka">
+                Dibuka (<span id="count-dibuka" class="tabular-nums">0</span>)
+              </button>
+              <button type="button" class="filter-pill" data-filter="Ditutup">
+                Ditutup (<span id="count-ditutup" class="tabular-nums">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div id="program-alert" class="hidden" style="margin-bottom: 20px;"></div>
+
+          <div id="program-grid" class="program-grid" aria-live="polite">
+            <div class="loading-box" style="grid-column: 1 / -1;">
+              Memuat daftar program beasiswa...
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="js/program.js"></script>
+  </body>
+</html>
