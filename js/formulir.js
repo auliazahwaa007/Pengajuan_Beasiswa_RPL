@@ -210,6 +210,16 @@ function bindStudentFieldEvents() {
     if (!input) continue;
 
     input.addEventListener('input', () => {
+      const val = input.value;
+      const hasInvalidNumericChar =
+        (key === 'nim' && /[^0-9]/.test(val)) ||
+        (key === 'semester' && /[^0-9]/.test(val)) ||
+        (key === 'ipk' && /[^0-9.,]/.test(val));
+
+      if (hasInvalidNumericChar) {
+        touchedDataFields[key] = true;
+      }
+
       if (touchedDataFields[key] || input.classList.contains('has-error')) {
         setFieldError(key, validateStudentField(key));
       }
@@ -312,7 +322,7 @@ function updateStepperAndConfirmation() {
     step3TopEl.textContent = 'Langkah 3';
   }
 
-  const displayName = fieldNama.value.trim() || (currentMahasiswa ? currentMahasiswa.nama : '-');
+  const displayName = fieldNama.value.trim() || 'Lengkapi Data Diri';
   if (currentProgram) {
     confirmTitleEl.textContent = `${displayName} \u2022 ${currentProgram.namaProgram}`;
   }
@@ -575,13 +585,13 @@ async function init() {
       hintIpkEl.textContent = `Min. IPK ${formatIpk(program.ipkMin)}`;
     }
 
-    // Isi nilai awal Data Diri Mahasiswa (tetap dapat diubah oleh pengguna)
-    fieldNim.value = mahasiswa.nim || '';
-    fieldNama.value = mahasiswa.nama || '';
-    fieldEmail.value = mahasiswa.email || '';
-    fieldProdi.value = mahasiswa.programStudi || '';
-    fieldSemester.value = String(mahasiswa.semester ?? '');
-    fieldIpk.value = formatIpk(mahasiswa.ipk);
+    // Mulai seluruh kolom input Data Diri Mahasiswa dalam keadaan kosong agar diisi oleh pengguna
+    fieldNim.value = '';
+    fieldNama.value = '';
+    fieldEmail.value = '';
+    fieldProdi.value = '';
+    fieldSemester.value = '';
+    fieldIpk.value = '';
 
     bindStudentFieldEvents();
     renderUploadZones();

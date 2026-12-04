@@ -47,7 +47,7 @@
     <main>
       <!-- Hero Section -->
       <section id="beranda" class="hero-section">
-        <div class="landing-container hero-grid">
+        <div id="hero-grid" class="landing-container hero-grid no-preview">
           <div>
             <div class="hero-pill">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -74,8 +74,8 @@
             </div>
           </div>
 
-          <!-- Floating Card: Ringkasan Pengajuan -->
-          <div class="hero-preview-card" aria-label="Pratinjau Ringkasan Pengajuan">
+          <!-- Floating Card: Ringkasan Pengajuan (hanya tampil setelah mahasiswa mengirim pengajuan) -->
+          <div id="hero-preview-card" class="hero-preview-card hidden" aria-label="Ringkasan Pengajuan Terbaru">
             <div class="preview-card-head">
               <div class="preview-head-left">
                 <div class="preview-icon-box">
@@ -89,44 +89,29 @@
                 </div>
                 <div>
                   <div class="preview-card-title">Ringkasan Pengajuan</div>
-                  <div class="preview-card-id tabular-nums">SCH-2026-08419</div>
+                  <div id="preview-card-id" class="preview-card-id tabular-nums">-</div>
                 </div>
               </div>
-              <span class="badge badge-diajukan">Diajukan</span>
+              <span id="preview-card-status"></span>
             </div>
 
             <div class="preview-program-box">
               <div class="preview-program-row">
-                <span class="preview-program-name">Beasiswa Unggulan Polinema</span>
-                <span class="preview-program-ipk tabular-nums">IPK 3,84</span>
+                <span id="preview-program-name" class="preview-program-name">-</span>
+                <span id="preview-program-ipk" class="preview-program-ipk tabular-nums"></span>
               </div>
-              <div class="preview-program-sub">Aulia Zahwa &bull; Sistem Informasi Bisnis</div>
+              <div id="preview-program-sub" class="preview-program-sub">-</div>
             </div>
 
             <div class="preview-progress-row">
               <span>Kelengkapan Berkas Wajib</span>
-              <strong class="tabular-nums">4 / 4 Terunggah</strong>
+              <strong id="preview-progress-text" class="tabular-nums">-</strong>
             </div>
             <div class="preview-progress-track">
               <div class="preview-progress-fill"></div>
             </div>
 
-            <div class="preview-files-grid">
-              <div class="preview-file-chip">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-                <span>Transkrip Nilai.pdf</span>
-              </div>
-              <div class="preview-file-chip">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-                <span>Rekomendasi_JTI.pdf</span>
-              </div>
-            </div>
+            <div id="preview-files-grid" class="preview-files-grid"></div>
           </div>
         </div>
       </section>

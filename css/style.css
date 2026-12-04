@@ -419,6 +419,14 @@ svg {
   align-items: center;
 }
 
+.hero-grid.no-preview {
+  grid-template-columns: 1fr;
+}
+
+.hero-grid.no-preview > div:first-child {
+  max-width: 680px;
+}
+
 .hero-pill {
   display: inline-flex;
   align-items: center;

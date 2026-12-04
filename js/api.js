@@ -426,11 +426,24 @@ export async function submitPengajuan(idProgram, filesByRequirementId, dataDiri 
     // Buat pengajuan baru (201) dan simpan di sessionStorage
     const submissions = getMockSubmissionsMap();
     const nextNumericId = 8420 + Object.keys(submissions).length;
+    const mandatoryCount = MOCK_PERSYARATAN.filter((r) => r.wajib).length;
+    const uploadedMandatoryCount = MOCK_PERSYARATAN.filter(
+      (r) => r.wajib && Boolean(filesByRequirementId[r.idPersyaratan])
+    ).length;
+    const fileNames = Object.values(filesByRequirementId)
+      .filter(Boolean)
+      .map((file) => file.name);
+
     const record = {
       idPengajuan: nextNumericId,
       tglPengajuan: new Date().toISOString(),
       status: 'Diajukan',
       namaProgram: program.namaProgram,
+      mahasiswa: dataDiri ? { ...dataDiri } : { ...MOCK_MAHASISWA },
+      berkas: fileNames,
+      uploadedWajib: uploadedMandatoryCount,
+      totalWajib: mandatoryCount,
+      isUserSubmitted: true,
     };
 
     submissions[String(nextNumericId)] = record;
@@ -459,4 +472,15 @@ export async function getPengajuanById(id) {
     return { ...found };
   }
   return request(`/pengajuan/${encodeURIComponent(id)}`);
+}
+
+/**
+ * Mengambil pengajuan terbaru yang benar-benar dikirim pengguna pada sesi ini (null jika belum ada)
+ */
+export function getLatestSubmission() {
+  if (!USE_MOCK) return null;
+  const saved = readSessionJson(STORAGE_SUBMISSIONS_KEY, {});
+  const entries = Object.values(saved).filter((item) => item && item.isUserSubmitted);
+  if (entries.length === 0) return null;
+  return entries[entries.length - 1];
 }
