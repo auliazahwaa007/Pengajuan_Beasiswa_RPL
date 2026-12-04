@@ -297,9 +297,18 @@ export async function getProgramPersyaratan(id) {
   return request(`/program/${encodeURIComponent(numId)}/persyaratan`);
 }
 
-export async function submitPengajuan(idProgram, filesByRequirementId) {
+export async function submitPengajuan(idProgram, filesByRequirementId, dataDiri = null) {
   const formData = new FormData();
   formData.append('idProgram', String(idProgram));
+
+  if (dataDiri) {
+    if (dataDiri.nim != null) formData.append('nim', String(dataDiri.nim));
+    if (dataDiri.nama != null) formData.append('nama', String(dataDiri.nama));
+    if (dataDiri.email != null) formData.append('email', String(dataDiri.email));
+    if (dataDiri.programStudi != null) formData.append('programStudi', String(dataDiri.programStudi));
+    if (dataDiri.semester != null) formData.append('semester', String(dataDiri.semester));
+    if (dataDiri.ipk != null) formData.append('ipk', String(dataDiri.ipk));
+  }
 
   for (const [idPersyaratan, file] of Object.entries(filesByRequirementId)) {
     if (file) {
@@ -331,8 +340,48 @@ export async function submitPengajuan(idProgram, filesByRequirementId) {
       throw new ApiError('Kamu sudah mengajukan program ini sebelumnya.', 409);
     }
 
-    // Simulasi 400: Validasi berkas wajib, format izin, dan batas ukuran
+    // Simulasi 400: Validasi data diri mahasiswa & berkas persyaratan
     const validationErrors = [];
+
+    if (dataDiri) {
+      const nimStr = String(dataDiri.nim || '').trim();
+      if (!/^\d{12,}$/.test(nimStr)) {
+        validationErrors.push({
+          field: 'nim',
+          message: 'NIM harus berupa angka minimal 12 digit.',
+        });
+      }
+
+      const semStr = String(dataDiri.semester ?? '').trim();
+      if (!/^\d+$/.test(semStr)) {
+        validationErrors.push({
+          field: 'semester',
+          message: 'Semester harus berupa angka.',
+        });
+      } else {
+        const semNum = Number(semStr);
+        if (semNum < program.semesterMin || semNum > program.semesterMax) {
+          validationErrors.push({
+            field: 'semester',
+            message: `Semester harus antara ${program.semesterMin} sampai ${program.semesterMax} sesuai syarat program.`,
+          });
+        }
+      }
+
+      const ipkNum = Number(String(dataDiri.ipk ?? '').replace(',', '.'));
+      if (Number.isNaN(ipkNum) || ipkNum < 0 || ipkNum > 4) {
+        validationErrors.push({
+          field: 'ipk',
+          message: 'IPK harus berupa angka antara 0,00 sampai 4,00.',
+        });
+      } else if (ipkNum < program.ipkMin) {
+        validationErrors.push({
+          field: 'ipk',
+          message: `IPK minimal untuk program ini adalah ${program.ipkMin.toFixed(2).replace('.', ',')}.`,
+        });
+      }
+    }
+
     for (const req of MOCK_PERSYARATAN) {
       const file = filesByRequirementId[req.idPersyaratan];
       if (!file) {

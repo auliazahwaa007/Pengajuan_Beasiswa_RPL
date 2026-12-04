@@ -65,13 +65,13 @@
               <!-- Stepper -->
               <div class="stepper-card" aria-label="Tahapan Pengajuan">
                 <div id="step-1" class="step-item is-done">
-                  <div class="step-circle" aria-hidden="true">
+                  <div id="step-1-circle" class="step-circle" aria-hidden="true">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M20 6 9 17l-5-5" />
                     </svg>
                   </div>
                   <div>
-                    <div class="step-label-top">Langkah 1</div>
+                    <div id="step-1-top" class="step-label-top">Langkah 1</div>
                     <div class="step-label-title">Data Diri</div>
                   </div>
                 </div>
@@ -97,34 +97,106 @@
                 </div>
               </div>
 
-              <!-- Bagian 1: Data Diri Mahasiswa (Read-only) -->
+              <!-- Bagian 1: Data Diri Mahasiswa -->
               <section class="form-section-card" aria-labelledby="section-data-diri">
                 <h2 id="section-data-diri" class="form-section-title">1. Data Diri Mahasiswa</h2>
 
                 <div class="readonly-grid">
                   <div class="field-group">
-                    <label for="field-nim" class="field-label">NIM</label>
-                    <input id="field-nim" type="text" class="readonly-input tabular-nums" readonly />
+                    <div class="field-label-row">
+                      <label for="field-nim" class="field-label">NIM</label>
+                      <span class="field-hint">Min. 12 angka</span>
+                    </div>
+                    <input
+                      id="field-nim"
+                      name="nim"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      class="form-input tabular-nums"
+                      placeholder="Contoh: 254107060066"
+                      aria-describedby="error-nim"
+                    />
+                    <div id="error-nim" class="field-error hidden" role="alert"></div>
                   </div>
+
                   <div class="field-group">
-                    <label for="field-nama" class="field-label">Nama Lengkap</label>
-                    <input id="field-nama" type="text" class="readonly-input" readonly />
+                    <div class="field-label-row">
+                      <label for="field-nama" class="field-label">Nama Lengkap</label>
+                    </div>
+                    <input
+                      id="field-nama"
+                      name="nama"
+                      type="text"
+                      class="form-input"
+                      placeholder="Masukkan nama lengkap"
+                      aria-describedby="error-nama"
+                    />
+                    <div id="error-nama" class="field-error hidden" role="alert"></div>
                   </div>
+
                   <div class="field-group">
-                    <label for="field-email" class="field-label">Email Kampus</label>
-                    <input id="field-email" type="email" class="readonly-input" readonly />
+                    <div class="field-label-row">
+                      <label for="field-email" class="field-label">Email Kampus</label>
+                    </div>
+                    <input
+                      id="field-email"
+                      name="email"
+                      type="email"
+                      class="form-input"
+                      placeholder="nama@student.polinema.ac.id"
+                      aria-describedby="error-email"
+                    />
+                    <div id="error-email" class="field-error hidden" role="alert"></div>
                   </div>
+
                   <div class="field-group">
-                    <label for="field-prodi" class="field-label">Program Studi</label>
-                    <input id="field-prodi" type="text" class="readonly-input" readonly />
+                    <div class="field-label-row">
+                      <label for="field-prodi" class="field-label">Program Studi</label>
+                    </div>
+                    <input
+                      id="field-prodi"
+                      name="programStudi"
+                      type="text"
+                      class="form-input"
+                      placeholder="Contoh: Sistem Informasi Bisnis"
+                      aria-describedby="error-prodi"
+                    />
+                    <div id="error-prodi" class="field-error hidden" role="alert"></div>
                   </div>
+
                   <div class="field-group">
-                    <label for="field-semester" class="field-label">Semester</label>
-                    <input id="field-semester" type="text" class="readonly-input tabular-nums" readonly />
+                    <div class="field-label-row">
+                      <label for="field-semester" class="field-label">Semester</label>
+                      <span id="hint-semester" class="field-hint">Angka</span>
+                    </div>
+                    <input
+                      id="field-semester"
+                      name="semester"
+                      type="text"
+                      inputmode="numeric"
+                      class="form-input tabular-nums"
+                      placeholder="Contoh: 3"
+                      aria-describedby="error-semester"
+                    />
+                    <div id="error-semester" class="field-error hidden" role="alert"></div>
                   </div>
+
                   <div class="field-group">
-                    <label for="field-ipk" class="field-label">IPK Terakhir</label>
-                    <input id="field-ipk" type="text" class="readonly-input tabular-nums" readonly />
+                    <div class="field-label-row">
+                      <label for="field-ipk" class="field-label">IPK Terakhir</label>
+                      <span id="hint-ipk" class="field-hint tabular-nums">Maks. 4,00</span>
+                    </div>
+                    <input
+                      id="field-ipk"
+                      name="ipk"
+                      type="text"
+                      inputmode="decimal"
+                      class="form-input tabular-nums"
+                      placeholder="Contoh: 3,84"
+                      aria-describedby="error-ipk"
+                    />
+                    <div id="error-ipk" class="field-error hidden" role="alert"></div>
                   </div>
                 </div>
               </section>

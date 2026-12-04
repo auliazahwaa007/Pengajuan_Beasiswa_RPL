@@ -1558,21 +1558,71 @@ svg {
   gap: 6px;
 }
 
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .field-label {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-muted);
 }
 
-.readonly-input {
+.field-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--vibrant-violet);
+}
+
+.readonly-input,
+.form-input {
   width: 100%;
   padding: 11px 14px;
   border-radius: 10px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-lilac);
   background-color: var(--snow-lilac);
   color: var(--text-strong);
   font-size: 0.9rem;
   font-weight: 600;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.form-input:hover {
+  border-color: var(--lavender-purple);
+}
+
+.form-input:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  border-color: var(--vibrant-violet);
+  box-shadow: 0 0 0 3px rgba(165, 106, 189, 0.2);
+}
+
+.form-input.has-error {
+  border-color: #E28B8B;
+  background-color: #FFF8F7;
+}
+
+.form-input.has-error:focus {
+  border-color: var(--error-text);
+  box-shadow: 0 0 0 3px rgba(200, 30, 30, 0.12);
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.77rem;
+  font-weight: 500;
+  color: var(--error-text);
 }
 
 /* Upload Zones */

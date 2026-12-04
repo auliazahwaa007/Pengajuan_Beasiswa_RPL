@@ -34,11 +34,35 @@ const fieldProdi = document.getElementById('field-prodi');
 const fieldSemester = document.getElementById('field-semester');
 const fieldIpk = document.getElementById('field-ipk');
 
+const hintSemesterEl = document.getElementById('hint-semester');
+const hintIpkEl = document.getElementById('hint-ipk');
+
+const errorEls = {
+  nim: document.getElementById('error-nim'),
+  nama: document.getElementById('error-nama'),
+  email: document.getElementById('error-email'),
+  programStudi: document.getElementById('error-prodi'),
+  semester: document.getElementById('error-semester'),
+  ipk: document.getElementById('error-ipk'),
+};
+
+const inputEls = {
+  nim: fieldNim,
+  nama: fieldNama,
+  email: fieldEmail,
+  programStudi: fieldProdi,
+  semester: fieldSemester,
+  ipk: fieldIpk,
+};
+
 const uploadListEl = document.getElementById('upload-list');
 const confirmTitleEl = document.getElementById('confirm-summary-title');
 const confirmSubEl = document.getElementById('confirm-summary-sub');
 const submitBtn = document.getElementById('submit-pengajuan-btn');
 
+const step1El = document.getElementById('step-1');
+const step1CircleEl = document.getElementById('step-1-circle');
+const step1TopEl = document.getElementById('step-1-top');
 const step2El = document.getElementById('step-2');
 const step2CircleEl = document.getElementById('step-2-circle');
 const step2TopEl = document.getElementById('step-2-top');
@@ -49,8 +73,160 @@ let currentProgram = null;
 let currentMahasiswa = null;
 let requirements = [];
 const selectedFiles = {};
-const fieldErrors = {};
+const fileErrors = {};
+const touchedDataFields = {};
 let isSubmitting = false;
+
+/* ==========================================================================
+   VALIDASI DATA DIRI MAHASISWA
+   ========================================================================== */
+
+function validateStudentField(key) {
+  const value = String(inputEls[key]?.value || '').trim();
+
+  if (key === 'nim') {
+    if (!value) return 'NIM wajib diisi.';
+    if (/[^0-9]/.test(value)) return 'NIM hanya boleh berisi angka.';
+    if (value.length < 12) return 'NIM harus berisi minimal 12 angka.';
+    return null;
+  }
+
+  if (key === 'nama') {
+    if (!value) return 'Nama lengkap wajib diisi.';
+    if (value.length < 3) return 'Nama lengkap minimal 3 karakter.';
+    return null;
+  }
+
+  if (key === 'email') {
+    if (!value) return 'Email kampus wajib diisi.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      return 'Format email kampus tidak valid.';
+    }
+    return null;
+  }
+
+  if (key === 'programStudi') {
+    if (!value) return 'Program studi wajib diisi.';
+    return null;
+  }
+
+  if (key === 'semester') {
+    if (!value) return 'Semester wajib diisi.';
+    if (!/^\d+$/.test(value)) return 'Semester harus berupa angka.';
+    const semNum = Number(value);
+    if (semNum < 1 || semNum > 14) {
+      return 'Semester harus bernilai antara 1 sampai 14.';
+    }
+    if (
+      currentProgram &&
+      currentProgram.semesterMin != null &&
+      currentProgram.semesterMax != null &&
+      (semNum < Number(currentProgram.semesterMin) || semNum > Number(currentProgram.semesterMax))
+    ) {
+      return `Semester untuk program ini minimal ${currentProgram.semesterMin} dan maksimal ${currentProgram.semesterMax}.`;
+    }
+    return null;
+  }
+
+  if (key === 'ipk') {
+    if (!value) return 'IPK terakhir wajib diisi.';
+    const normalized = value.replace(',', '.');
+    if (!/^\d+(\.\d{1,2})?$/.test(normalized)) {
+      return 'IPK harus berupa angka desimal yang valid (contoh: 3,50).';
+    }
+    const ipkNum = Number(normalized);
+    if (Number.isNaN(ipkNum) || ipkNum < 0 || ipkNum > 4) {
+      return 'IPK harus bernilai antara 0,00 sampai 4,00.';
+    }
+    if (currentProgram && currentProgram.ipkMin != null && ipkNum < Number(currentProgram.ipkMin)) {
+      return `IPK minimal untuk program ini adalah ${formatIpk(currentProgram.ipkMin)}.`;
+    }
+    return null;
+  }
+
+  return null;
+}
+
+function setFieldError(key, message) {
+  const input = inputEls[key];
+  const errEl = errorEls[key];
+  if (!input || !errEl) return;
+
+  if (message) {
+    input.classList.add('has-error');
+    input.setAttribute('aria-invalid', 'true');
+    errEl.innerHTML = `${ICONS.alertCircle}<span>${escapeHtml(message)}</span>`;
+    errEl.classList.remove('hidden');
+  } else {
+    input.classList.remove('has-error');
+    input.removeAttribute('aria-invalid');
+    errEl.innerHTML = '';
+    errEl.classList.add('hidden');
+  }
+}
+
+function isAllStudentDataValid() {
+  return Object.keys(inputEls).every((key) => validateStudentField(key) === null);
+}
+
+function validateAllStudentDataAndRender() {
+  let firstInvalidKey = null;
+
+  for (const key of Object.keys(inputEls)) {
+    touchedDataFields[key] = true;
+    const msg = validateStudentField(key);
+    setFieldError(key, msg);
+    if (msg && firstInvalidKey === null) {
+      firstInvalidKey = key;
+    }
+  }
+
+  if (firstInvalidKey !== null) {
+    const targetInput = inputEls[firstInvalidKey];
+    if (targetInput) {
+      targetInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      targetInput.focus({ preventScroll: true });
+    }
+    return false;
+  }
+
+  return true;
+}
+
+function getStudentFormPayload() {
+  return {
+    nim: fieldNim.value.trim(),
+    nama: fieldNama.value.trim(),
+    email: fieldEmail.value.trim(),
+    programStudi: fieldProdi.value.trim(),
+    semester: Number(fieldSemester.value.trim()),
+    ipk: Number(fieldIpk.value.trim().replace(',', '.')),
+  };
+}
+
+function bindStudentFieldEvents() {
+  for (const key of Object.keys(inputEls)) {
+    const input = inputEls[key];
+    if (!input) continue;
+
+    input.addEventListener('input', () => {
+      if (touchedDataFields[key] || input.classList.contains('has-error')) {
+        setFieldError(key, validateStudentField(key));
+      }
+      updateStepperAndConfirmation();
+    });
+
+    input.addEventListener('blur', () => {
+      touchedDataFields[key] = true;
+      setFieldError(key, validateStudentField(key));
+      updateStepperAndConfirmation();
+    });
+  }
+}
+
+/* ==========================================================================
+   VALIDASI & UNGGAH BERKAS PERSYARATAN
+   ========================================================================== */
 
 function getAllowedExtensions(formatIzin) {
   return String(formatIzin || '')
@@ -91,13 +267,34 @@ function validateFileForRequirement(file, req) {
 }
 
 function updateStepperAndConfirmation() {
+  const dataValid = isAllStudentDataValid();
   const mandatoryReqs = requirements.filter((r) => r.wajib);
   const totalMandatory = mandatoryReqs.length;
   const uploadedMandatory = mandatoryReqs.filter((r) => Boolean(selectedFiles[r.idPersyaratan])).length;
   const allMandatoryDone = totalMandatory > 0 ? uploadedMandatory === totalMandatory : true;
 
-  // Perbarui stepper secara langsung
-  if (allMandatoryDone) {
+  // Langkah 1: Data Diri
+  if (dataValid) {
+    step1El.classList.remove('is-active');
+    step1El.classList.add('is-done');
+    step1CircleEl.innerHTML = ICONS.check;
+    step1TopEl.textContent = 'Langkah 1';
+  } else {
+    step1El.classList.remove('is-done');
+    step1El.classList.add('is-active');
+    step1CircleEl.textContent = '1';
+    step1TopEl.textContent = 'Langkah 1 \u2022 Aktif';
+  }
+
+  // Langkah 2 & 3: Unggah Berkas dan Konfirmasi
+  if (!dataValid) {
+    step2El.classList.remove('is-active', 'is-done');
+    step2CircleEl.textContent = '2';
+    step2TopEl.textContent = 'Langkah 2';
+
+    step3El.classList.remove('is-active');
+    step3TopEl.textContent = 'Langkah 3';
+  } else if (allMandatoryDone) {
     step2El.classList.remove('is-active');
     step2El.classList.add('is-done');
     step2CircleEl.innerHTML = ICONS.check;
@@ -115,13 +312,17 @@ function updateStepperAndConfirmation() {
     step3TopEl.textContent = 'Langkah 3';
   }
 
-  if (currentMahasiswa && currentProgram) {
-    confirmTitleEl.textContent = `${currentMahasiswa.nama} \u2022 ${currentProgram.namaProgram}`;
+  const displayName = fieldNama.value.trim() || (currentMahasiswa ? currentMahasiswa.nama : '-');
+  if (currentProgram) {
+    confirmTitleEl.textContent = `${displayName} \u2022 ${currentProgram.namaProgram}`;
   }
 
-  const hintText = allMandatoryDone
-    ? 'Semua berkas wajib siap dikirim.'
-    : 'Lengkapi berkas yang kurang sebelum mengirim.';
+  let hintText = 'Semua berkas dan data diri siap dikirim.';
+  if (!dataValid) {
+    hintText = 'Periksa kembali data diri mahasiswa sebelum mengirim.';
+  } else if (!allMandatoryDone) {
+    hintText = 'Lengkapi berkas yang kurang sebelum mengirim.';
+  }
 
   confirmSubEl.textContent =
     `${uploadedMandatory} dari ${totalMandatory} berkas wajib telah terunggah \u2022 ${hintText}`;
@@ -132,7 +333,7 @@ function renderUploadZones() {
     .map((req) => {
       const id = req.idPersyaratan;
       const file = selectedFiles[id];
-      const errMsg = fieldErrors[id];
+      const errMsg = fileErrors[id];
       const sifatLabel = req.wajib ? 'Wajib' : 'Opsional';
       const formatDisplay = formatFormatDisplay(req.formatIzin);
       const acceptAttr = getAcceptAttribute(req.formatIzin);
@@ -203,10 +404,10 @@ function handleChosenFile(reqId, file) {
   const validationError = validateFileForRequirement(file, req);
   if (validationError) {
     delete selectedFiles[reqId];
-    fieldErrors[reqId] = validationError;
+    fileErrors[reqId] = validationError;
   } else {
     selectedFiles[reqId] = file;
-    delete fieldErrors[reqId];
+    delete fileErrors[reqId];
   }
 
   renderUploadZones();
@@ -245,20 +446,20 @@ function bindUploadZoneEvents() {
     btn.addEventListener('click', () => {
       const id = Number(btn.getAttribute('data-remove-id'));
       delete selectedFiles[id];
-      delete fieldErrors[id];
+      delete fileErrors[id];
       renderUploadZones();
     });
   });
 }
 
-function validateAllBeforeSubmit() {
+function validateAllFilesBeforeSubmit() {
   let firstMissingId = null;
 
   for (const req of requirements) {
     const file = selectedFiles[req.idPersyaratan];
     if (!file) {
       if (req.wajib) {
-        fieldErrors[req.idPersyaratan] = `Berkas wajib "${req.namaBerkas}" belum diunggah.`;
+        fileErrors[req.idPersyaratan] = `Berkas wajib "${req.namaBerkas}" belum diunggah.`;
         if (firstMissingId === null) firstMissingId = req.idPersyaratan;
       }
       continue;
@@ -266,10 +467,10 @@ function validateAllBeforeSubmit() {
 
     const err = validateFileForRequirement(file, req);
     if (err) {
-      fieldErrors[req.idPersyaratan] = err;
+      fileErrors[req.idPersyaratan] = err;
       if (firstMissingId === null) firstMissingId = req.idPersyaratan;
     } else {
-      delete fieldErrors[req.idPersyaratan];
+      delete fileErrors[req.idPersyaratan];
     }
   }
 
@@ -302,14 +503,25 @@ formEl.addEventListener('submit', async (event) => {
 
   clearAlert(serverAlertEl);
 
-  // Validasi ulang seluruh berkas di sisi klien sebelum memanggil API
-  const isValid = validateAllBeforeSubmit();
-  if (!isValid) return;
+  // 1. Validasi Data Diri Mahasiswa (NIM min 12 angka, Semester angka & sesuai syarat, IPK min sesuai program)
+  const isDataValid = validateAllStudentDataAndRender();
+  if (!isDataValid) {
+    updateStepperAndConfirmation();
+    return;
+  }
+
+  // 2. Validasi seluruh berkas persyaratan
+  const areFilesValid = validateAllFilesBeforeSubmit();
+  if (!areFilesValid) return;
 
   setSubmittingState(true);
 
   try {
-    const result = await submitPengajuan(currentProgram.idProgram, selectedFiles);
+    const result = await submitPengajuan(
+      currentProgram.idProgram,
+      selectedFiles,
+      getStudentFormPayload()
+    );
     window.location.href = `bukti.html?id=${encodeURIComponent(result.idPengajuan)}`;
   } catch (err) {
     // Tampilkan error dari server (400 / 403 / 409 / 422) pada alert atas formulir
@@ -317,9 +529,11 @@ formEl.addEventListener('submit', async (event) => {
 
     if (Array.isArray(err.errors)) {
       for (const item of err.errors) {
-        const match = String(item.field || '').match(/^berkas_(\d+)$/);
-        if (match) {
-          fieldErrors[Number(match[1])] = item.message;
+        const fileMatch = String(item.field || '').match(/^berkas_(\d+)$/);
+        if (fileMatch) {
+          fileErrors[Number(fileMatch[1])] = item.message;
+        } else if (inputEls[item.field]) {
+          setFieldError(item.field, item.message);
         }
       }
       renderUploadZones();
@@ -353,7 +567,15 @@ async function init() {
     subtitleEl.textContent = `Program: ${program.namaProgram}`;
     document.title = `Formulir Pengajuan — ${program.namaProgram}`;
 
-    // Isi field read-only Data Diri Mahasiswa
+    // Tampilkan petunjuk syarat program pada Semester dan IPK
+    if (hintSemesterEl && program.semesterMin != null && program.semesterMax != null) {
+      hintSemesterEl.textContent = `Angka (Smt ${program.semesterMin}\u2013${program.semesterMax})`;
+    }
+    if (hintIpkEl && program.ipkMin != null) {
+      hintIpkEl.textContent = `Min. IPK ${formatIpk(program.ipkMin)}`;
+    }
+
+    // Isi nilai awal Data Diri Mahasiswa (tetap dapat diubah oleh pengguna)
     fieldNim.value = mahasiswa.nim || '';
     fieldNama.value = mahasiswa.nama || '';
     fieldEmail.value = mahasiswa.email || '';
@@ -361,11 +583,12 @@ async function init() {
     fieldSemester.value = String(mahasiswa.semester ?? '');
     fieldIpk.value = formatIpk(mahasiswa.ipk);
 
+    bindStudentFieldEvents();
     renderUploadZones();
 
     // Tampilkan peringatan jika program sudah ditutup atau sudah diajukan
     if (isProgramClosed(program)) {
-      renderAlert(serverAlertEl, 'Program ini sudah ditutup dan tidak dapat diajukan lagi.', 'error');
+      renderAlert(serverAlertEl, 'Program ini sudah ditutup dan tidak menerima pengajuan baru.', 'error');
       submitBtn.disabled = true;
     } else if (program.sudahMengajukan) {
       renderAlert(serverAlertEl, 'Kamu sudah mengajukan program ini sebelumnya.', 'warning');
